@@ -1,0 +1,81 @@
+COMANDOS PRACTICA 1
+sudo su
+vi /etc/default/grub
+# (Modificación de parámetros, ej: GRUB_TIMEOUT)
+grub2-mkconfig -o /boot/grub2/grub.cfg
+reboot now
+# --- INTERVENCIÓN EN EL MENÚ GRUB (Al reiniciar) ---
+# (En esta etapa no hay terminal, se edita la línea del Kernel con 'e')
+# Se agrega al final de la línea linux: init=/bin/bash
+# --- Comandos en Modo Emergencia (Shell root) ---
+mount -o remount,rw /
+passwd nombre_de_usuario
+touch /.autorelabel
+exec /sbin/reboot -f
+
+
+COMANDOS PRACTICA 2
+cd Desktop
+vi angel.sh
+# [CONTENIDO DE: angel.sh]
+# -------------------------------------------------
+# #!/bin/bash
+# tar -czvf /home/avalenzuela/backup_$(date +%d-%m-%Y:%H:%M).tar.gz /home/avalenzuela
+# -------------------------------------------------
+chmod +x angel.sh
+./angel.sh
+vi valenzuela.sh
+# [CONTENIDO DE: valenzuela.sh]
+# -------------------------------------------------
+# #!/bin/bash
+# read -p "Coloque el nombre del archivo: " N; ifconfig > "$HOME/Escritorio/$N"
+# echo "El archivo ha sido guardado con exito."
+# -------------------------------------------------
+chmod +x valenzuela.sh
+./valenzuela.sh
+# (Aquí se ingresó "2025-1447" cuando el script lo pidió)
+# --- Verificación del archivo generado ---
+cat 2025-1447
+
+
+COMANDOS PRACTICA 3
+# ==========================================
+# PARTE 1: EN LA MÁQUINA VIRTUAL (LINUX)
+# ==========================================
+ip addr show
+sudo dnf install openssh-server
+sudo su
+systemctl start sshd
+systemctl enable sshd
+systemctl status sshd
+# ==========================================
+# PARTE 2: EN WINDOWS (POWERSHELL)
+# Prueba de conexión y Generación de Llaves
+# ==========================================
+ssh avalenzuela@192.168.X.X
+# --- [DENTRO DE LA SESIÓN SSH] ---
+touch demostración.txt
+exit
+# ---------------------------------
+ssh-keygen
+notepad + ubicación de la llave pública
+# ==========================================
+# PARTE 3: EN LA MÁQUINA VIRTUAL (LINUX)
+# Instalación de la Llave Pública
+# ==========================================
+mkdir .ssh
+sudo chmod 700 .ssh
+cd .ssh
+# Creamos el archivo de autorización
+nano authorized_keys
+# [CONTENIDO DE: authorized_keys]
+# -------------------------------------------------
+# (Pegar aquí la llave pública copiada desde Windows)
+# -------------------------------------------------
+sudo chmod 600 authorized_keys
+# ==========================================
+# PARTE 4: EN WINDOWS (POWERSHELL)
+# Verificación Final
+# ==========================================
+# Intentamos entrar (No debería pedir contraseña)
+ssh avalenzuela@192.168.X.X
