@@ -1,12 +1,13 @@
-COMANDOS PRACTICA 1
+COMANDOS PRACTICA 1: GRUB
 sudo su
 vi /etc/default/grub
-# (ModificaciÛn de par·metros, ej: GRUB_TIMEOUT)
+# (Modificaci√≥n de par√°metros, ej: GRUB_TIMEOUT)
 grub2-mkconfig -o /boot/grub2/grub.cfg
 reboot now
-# --- INTERVENCI”N EN EL MEN⁄ GRUB (Al reiniciar) ---
-# (En esta etapa no hay terminal, se edita la lÌnea del Kernel con 'e')
-# Se agrega al final de la lÌnea linux: init=/bin/bash
+# --- INTERVENCI√ìN EN EL MEN√ö GRUB (Al reiniciar) ---
+# (En esta etapa no hay terminal, se edita la l√≠nea del Kernel con 'e')
+# (Cambiar ro por rw)
+# Se agrega al final de la l√≠nea linux: init=/bin/bash
 # --- Comandos en Modo Emergencia (Shell root) ---
 mount -o remount,rw /
 passwd nombre_de_usuario
@@ -14,9 +15,9 @@ touch /.autorelabel
 exec /sbin/reboot -f
 
 
-COMANDOS PRACTICA 2
+COMANDOS PRACTICA 2: BASH SCRIPTING
 cd Desktop
-vi angel.sh
+nano angel.sh
 # [CONTENIDO DE: angel.sh]
 # -------------------------------------------------
 # #!/bin/bash
@@ -24,23 +25,23 @@ vi angel.sh
 # -------------------------------------------------
 chmod +x angel.sh
 ./angel.sh
-vi valenzuela.sh
+nano valenzuela.sh
 # [CONTENIDO DE: valenzuela.sh]
 # -------------------------------------------------
 # #!/bin/bash
-# read -p "Coloque el nombre del archivo: " N; ifconfig > "$HOME/Escritorio/$N"
+# read -p "Coloque el nombre del archivo: " N; ifconfig > "$HOME/Desktop/$N"
 # echo "El archivo ha sido guardado con exito."
 # -------------------------------------------------
 chmod +x valenzuela.sh
 ./valenzuela.sh
-# (AquÌ se ingresÛ "2025-1447" cuando el script lo pidiÛ)
-# --- VerificaciÛn del archivo generado ---
+# (Aqu√≠ se ingres√≥ "2025-1447" cuando el script lo pidi√≥)
+# --- Verificaci√≥n del archivo generado ---
 cat 2025-1447
 
 
-COMANDOS PRACTICA 3
+COMANDOS PRACTICA 3: SERVICIOS SSH
 # ==========================================
-# PARTE 1: EN LA M¡QUINA VIRTUAL (LINUX)
+# PARTE 1: EN LA M√ÅQUINA VIRTUAL (LINUX)
 # ==========================================
 ip addr show
 sudo dnf install openssh-server
@@ -50,32 +51,33 @@ systemctl enable sshd
 systemctl status sshd
 # ==========================================
 # PARTE 2: EN WINDOWS (POWERSHELL)
-# Prueba de conexiÛn y GeneraciÛn de Llaves
+# Prueba de conexi√≥n y Generaci√≥n de Llaves
 # ==========================================
 ssh avalenzuela@192.168.X.X
-# --- [DENTRO DE LA SESI”N SSH] ---
-touch demostraciÛn.txt
+# --- [DENTRO DE LA SESI√ìN SSH] ---
+touch demostraci√≥n.txt
 exit
 # ---------------------------------
 ssh-keygen
-notepad + ubicaciÛn de la llave p˙blica
+notepad + ubicaci√≥n de la llave p√∫blica
 # ==========================================
-# PARTE 3: EN LA M¡QUINA VIRTUAL (LINUX)
-# InstalaciÛn de la Llave P˙blica
+# PARTE 3: EN LA M√ÅQUINA VIRTUAL (LINUX)
+# Instalaci√≥n de la Llave P√∫blica
 # ==========================================
+(salir del modo sudo)
 mkdir .ssh
 sudo chmod 700 .ssh
 cd .ssh
-# Creamos el archivo de autorizaciÛn
+# Creamos el archivo de autorizaci√≥n
 nano authorized_keys
 # [CONTENIDO DE: authorized_keys]
 # -------------------------------------------------
-# (Pegar aquÌ la llave p˙blica copiada desde Windows)
+# (Pegar aqu√≠ la llave p√∫blica copiada desde Windows)
 # -------------------------------------------------
 sudo chmod 600 authorized_keys
 # ==========================================
 # PARTE 4: EN WINDOWS (POWERSHELL)
-# VerificaciÛn Final
+# Verificaci√≥n Final
 # ==========================================
-# Intentamos entrar (No deberÌa pedir contraseÒa)
+# Intentamos entrar (No deber√≠a pedir contrase√±a)
 ssh avalenzuela@192.168.X.X
